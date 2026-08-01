@@ -1,0 +1,598 @@
+/* =========================================================
+   Oficina das Chaves — folha de estilo (réplica estática Fase 1)
+   Cores e fonte extraídas do site vivo (compramaishop):
+   - Cor da marca (acento): #ff5400 (laranja), classe .colored do theme.css
+   - Azul-marinho escuro: #27293e (CONFIRMADO no style.php?id=216 do site vivo)
+   - Fonte: Poppins (Google Fonts)
+   ========================================================= */
+
+:root {
+  /* Paleta */
+  --cor-marca: #ff5400;              /* laranja da marca (do theme.css original) */
+  --cor-marca-escura: #d94700;       /* variação para hover */
+  --cor-marinho: #27293e;            /* cabeçalho/rodapé (CONFIRMADO no CSS do site vivo) */
+  --cor-marinho-claro: #34374f;
+  --cor-fundo: #ffffff;
+  --cor-fundo-claro: #f5f6f8;
+  --cor-texto: #24262f;
+  --cor-texto-suave: #5c5f6e;
+  --cor-texto-claro: #ffffff;
+  --cor-borda: #e4e6ec;
+
+  /* Medidas */
+  --largura-maxima: 1140px;
+  --largura-maxima-logotipo: 48px;
+  --raio-borda: 12px;
+  --sombra-suave: 0 6px 24px rgba(28, 30, 51, 0.08);
+  --transicao-padrao: 0.2s ease;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px; /* compensa o cabeçalho fixo ao usar âncoras */
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  color: var(--cor-texto);
+  background-color: var(--cor-fundo);
+  line-height: 1.6;
+}
+
+.largura-maxima {
+  width: 100%;
+  max-width: var(--largura-maxima);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ================= CABEÇALHO ================= */
+.cabecalho {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--cor-marinho);
+  color: var(--cor-texto-claro);
+  box-shadow: var(--sombra-suave);
+}
+
+.cabecalho__conteudo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 72px;
+  gap: 16px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.marca__logotipo {
+  width: var(--largura-maxima-logotipo);
+  height: auto;
+  /* o brasão original é escuro; num fundo escuro, um fundo claro arredondado o destaca */
+  background-color: #ffffff;
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.marca__nome {
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: 0.2px;
+}
+
+.marca__ponto {
+  color: var(--cor-marca);
+}
+
+/* ================= NAVEGAÇÃO ================= */
+.navegacao__lista {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.navegacao__lista a {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--cor-texto-claro);
+  transition: background-color var(--transicao-padrao);
+}
+
+.navegacao__lista a:hover {
+  background-color: var(--cor-marinho-claro);
+}
+
+.navegacao__destaque {
+  background-color: var(--cor-marca);
+  color: var(--cor-texto-claro) !important;
+}
+
+.navegacao__destaque:hover {
+  background-color: var(--cor-marca-escura) !important;
+}
+
+.navegacao__alternador {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 30px;
+  height: 22px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.navegacao__alternador span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--cor-texto-claro);
+  border-radius: 2px;
+}
+
+/* ================= HERO ================= */
+.hero {
+  background: linear-gradient(135deg, var(--cor-marinho) 0%, var(--cor-marinho-claro) 100%);
+  color: var(--cor-texto-claro);
+  text-align: center;
+  padding: 72px 0;
+}
+
+.hero__brasao {
+  width: 130px;
+  height: auto;
+  background-color: #ffffff;
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: var(--sombra-suave);
+}
+
+.hero__titulo {
+  margin-top: 22px;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+}
+
+.hero__subtitulo {
+  margin-top: 8px;
+  font-size: 1.25rem;
+  color: var(--cor-marca);
+  font-weight: 600;
+}
+
+.hero__descricao {
+  margin-top: 14px;
+  max-width: 620px;
+  margin-inline: auto;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.hero__acoes {
+  margin-top: 30px;
+  display: flex;
+  gap: 14px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* ================= BOTÕES ================= */
+.botao {
+  display: inline-block;
+  padding: 13px 26px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform var(--transicao-padrao), background-color var(--transicao-padrao);
+}
+
+.botao:hover {
+  transform: translateY(-2px);
+}
+
+.botao--principal {
+  background-color: var(--cor-marca);
+  color: var(--cor-texto-claro);
+}
+
+.botao--principal:hover {
+  background-color: var(--cor-marca-escura);
+}
+
+.botao--secundario {
+  background-color: transparent;
+  color: var(--cor-texto-claro);
+  border: 2px solid rgba(255, 255, 255, 0.6);
+}
+
+/* nas seções claras, o botão secundário precisa de contraste escuro */
+.secao .botao--secundario {
+  color: var(--cor-texto);
+  border-color: var(--cor-borda);
+}
+
+.secao--escura .botao--secundario,
+.hero .botao--secundario {
+  color: var(--cor-texto-claro);
+  border-color: rgba(255, 255, 255, 0.6);
+}
+
+/* ================= SEÇÕES ================= */
+.secao {
+  padding: 64px 0;
+}
+
+.secao--clara {
+  background-color: var(--cor-fundo-claro);
+}
+
+.secao--escura {
+  background-color: var(--cor-marinho);
+  color: var(--cor-texto-claro);
+}
+
+.secao__titulo {
+  font-size: clamp(1.6rem, 3.5vw, 2.2rem);
+  font-weight: 700;
+  text-align: center;
+}
+
+.secao__titulo--claro {
+  color: var(--cor-texto-claro);
+}
+
+.secao__legenda {
+  text-align: center;
+  color: var(--cor-texto-suave);
+  margin-top: 8px;
+  margin-bottom: 36px;
+}
+
+/* ================= SERVIÇOS ================= */
+.servicos {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 18px;
+}
+
+.servico {
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  padding: 26px 18px;
+  text-align: center;
+  transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.servico:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-suave);
+  border-color: var(--cor-marca);
+}
+
+.servico__icone {
+  font-size: 2.2rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.servico h3 {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.servicos__observacao {
+  text-align: center;
+  margin-top: 32px;
+  color: var(--cor-texto-suave);
+}
+
+/* ================= CATÁLOGO DE PRODUTOS ================= */
+.catalogo__categoria {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--cor-marinho);
+  margin: 34px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--cor-marca);
+  display: inline-block;
+}
+
+.catalogo__grade {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.produto-cartao {
+  display: flex;
+  flex-direction: column;
+  background-color: var(--cor-fundo);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio-borda);
+  overflow: hidden;
+  transition: transform var(--transicao-padrao), box-shadow var(--transicao-padrao);
+}
+
+.produto-cartao:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--sombra-suave);
+  border-color: var(--cor-marca);
+}
+
+.produto-cartao__imagem {
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+}
+
+.produto-cartao__imagem img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.produto-cartao__corpo {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  flex: 1;
+}
+
+.produto-cartao__nome {
+  font-size: 0.95rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--cor-texto);
+}
+
+.produto-cartao__valor-anterior {
+  font-size: 0.85rem;
+  color: var(--cor-texto-suave);
+  text-decoration: line-through;
+}
+
+.produto-cartao__preco {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--cor-marca);
+  margin-top: auto;
+}
+
+.produto-cartao__preco--consulta {
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.produto-cartao__botao {
+  margin-top: 10px;
+  text-align: center;
+  padding: 10px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  background-color: var(--cor-marinho);
+  color: var(--cor-texto-claro);
+  transition: background-color var(--transicao-padrao);
+}
+
+.produto-cartao__botao:hover {
+  background-color: var(--cor-marca);
+}
+
+/* ================= SOBRE ================= */
+.sobre {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+
+.sobre__texto p {
+  margin-top: 14px;
+  color: var(--cor-texto-suave);
+}
+
+.sobre__texto .secao__titulo {
+  text-align: left;
+}
+
+.sobre__marca {
+  text-align: center;
+}
+
+.sobre__marca img {
+  max-width: 260px;
+  width: 100%;
+  height: auto;
+}
+
+/* ================= HORÁRIO E ENDEREÇO ================= */
+.horario {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.horario__bloco .secao__titulo {
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.horario__lista {
+  list-style: none;
+}
+
+.horario__lista li {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--cor-borda);
+}
+
+.horario__lista strong {
+  font-weight: 600;
+}
+
+.horario__lista span {
+  color: var(--cor-texto-suave);
+  text-align: right;
+}
+
+.endereco {
+  font-style: normal;
+  color: var(--cor-texto-suave);
+  margin-bottom: 20px;
+  line-height: 1.9;
+}
+
+.endereco__referencia {
+  color: var(--cor-marca);
+  font-weight: 500;
+}
+
+/* ================= CONTATO ================= */
+.contato__cartoes {
+  margin-top: 36px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.contato__cartao {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background-color: var(--cor-marinho-claro);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: var(--raio-borda);
+  padding: 22px;
+  transition: transform var(--transicao-padrao), border-color var(--transicao-padrao);
+}
+
+.contato__cartao:hover {
+  transform: translateY(-4px);
+  border-color: var(--cor-marca);
+}
+
+.contato__rotulo {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--cor-marca);
+}
+
+.contato__valor {
+  font-weight: 600;
+  font-size: 1.05rem;
+}
+
+/* ================= RODAPÉ ================= */
+.rodape {
+  background-color: var(--cor-marinho);
+  color: rgba(255, 255, 255, 0.75);
+  padding: 30px 0;
+  text-align: center;
+}
+
+.rodape__marca {
+  font-weight: 600;
+  color: var(--cor-texto-claro);
+}
+
+.rodape__direitos {
+  margin-top: 6px;
+  font-size: 0.9rem;
+}
+
+/* ================= WHATSAPP FLUTUANTE ================= */
+.whatsapp-flutuante {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 200;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background-color: #25d366;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: var(--sombra-suave);
+  transition: transform var(--transicao-padrao);
+}
+
+.whatsapp-flutuante:hover {
+  transform: scale(1.08);
+}
+
+/* ================= RESPONSIVO ================= */
+@media (max-width: 860px) {
+  .sobre,
+  .horario {
+    grid-template-columns: 1fr;
+  }
+
+  .sobre__texto .secao__titulo,
+  .horario__bloco .secao__titulo {
+    text-align: center;
+  }
+}
+
+@media (max-width: 720px) {
+  .navegacao__alternador {
+    display: flex;
+  }
+
+  .navegacao__lista {
+    position: absolute;
+    top: 72px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    background-color: var(--cor-marinho);
+    padding: 8px 20px 20px;
+    box-shadow: var(--sombra-suave);
+    display: none;
+  }
+
+  .navegacao__lista.esta-aberta {
+    display: flex;
+  }
+
+  .navegacao__lista a {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--cor-marinho-claro);
+  }
+}
