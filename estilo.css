@@ -1,17 +1,25 @@
 /* =========================================================
-   Oficina das Chaves — folha de estilo (réplica estática Fase 1)
-   Cores e fonte extraídas do site vivo (compramaishop):
-   - Cor da marca (acento): #ff5400 (laranja), classe .colored do theme.css
-   - Azul-marinho escuro: #27293e (CONFIRMADO no style.php?id=216 do site vivo)
-   - Fonte: Poppins (Google Fonts)
+   Oficina das Chaves — folha de estilo (réplica estática)
+   Estilo REAL do José Cícero (extraído do vídeo do painel + CSS vivo):
+   - Cor personalizada da loja: #27293e (azul-marinho) — valor que ELE marcou
+     no campo "Cor personalizada" da aba Aparência do painel compramaishop.
+     Confirmado no CSS da loja dele (style.php?id=216): esse arquivo sobrescreve
+     TODOS os acentos, cabeçalho, rodapé, botões e ícones para #27293e !important.
+   - O #ff5400 (laranja) usado antes era o PADRÃO DA PLATAFORMA (theme.css /
+     template.css, classe .colored) que a loja dele SOBRESCREVE — não é a marca dele.
+     A loja renderizada dele é monocromática em azul-marinho, sem laranja.
+   - Acento quente #cb6d15 (âmbar) vem só da imagem de capa que ele subiu
+     ("Chaves codificadas") — usado com muita parcimônia, como detalhe da capa.
+   - Fonte: Poppins (fonte padrão da plataforma, é a que renderiza na loja dele).
    ========================================================= */
 
 :root {
-  /* Paleta */
-  --cor-marca: #ff5400;              /* laranja da marca (do theme.css original) */
-  --cor-marca-escura: #d94700;       /* variação para hover */
-  --cor-marinho: #27293e;            /* cabeçalho/rodapé (CONFIRMADO no CSS do site vivo) */
+  /* Paleta — azul-marinho da "Cor personalizada" do José Cícero */
+  --cor-marca: #27293e;              /* cor personalizada da loja (acento principal dele) */
+  --cor-marca-escura: #1b1d2d;       /* variação mais escura para hover */
+  --cor-marinho: #27293e;            /* cabeçalho/rodapé (mesma cor personalizada) */
   --cor-marinho-claro: #34374f;
+  --cor-realce-capa: #cb6d15;        /* âmbar da capa "Chaves codificadas" (detalhe pontual) */
   --cor-fundo: #ffffff;
   --cor-fundo-claro: #f5f6f8;
   --cor-texto: #24262f;
@@ -97,7 +105,9 @@ a {
 }
 
 .marca__ponto {
-  color: var(--cor-marca);
+  /* o "." do wordmark é o único respiro de cor sobre o cabeçalho escuro:
+     usa o âmbar da capa que ele subiu */
+  color: var(--cor-realce-capa);
 }
 
 /* ================= NAVEGAÇÃO ================= */
@@ -123,12 +133,13 @@ a {
 }
 
 .navegacao__destaque {
-  background-color: var(--cor-marca);
+  /* CTA no cabeçalho escuro: navy sobre navy some, então usa o âmbar da capa dele */
+  background-color: var(--cor-realce-capa);
   color: var(--cor-texto-claro) !important;
 }
 
 .navegacao__destaque:hover {
-  background-color: var(--cor-marca-escura) !important;
+  background-color: #a95810 !important;
 }
 
 .navegacao__alternador {
@@ -176,7 +187,8 @@ a {
 .hero__subtitulo {
   margin-top: 8px;
   font-size: 1.25rem;
-  color: var(--cor-marca);
+  /* subtítulo sobre o hero escuro: âmbar da capa dele (o navy sumiria) */
+  color: var(--cor-realce-capa);
   font-weight: 600;
 }
 
@@ -210,12 +222,23 @@ a {
   transform: translateY(-2px);
 }
 
+/* Botão principal: âmbar da capa dele. É o CTA que aparece no hero escuro,
+   onde um botão navy (a cor da loja) sumiria no fundo. */
 .botao--principal {
-  background-color: var(--cor-marca);
+  background-color: var(--cor-realce-capa);
   color: var(--cor-texto-claro);
 }
 
 .botao--principal:hover {
+  background-color: #a95810;
+}
+
+/* Em seções claras, o botão principal volta ao navy da loja (o acento real dele) */
+.secao .botao--principal {
+  background-color: var(--cor-marca);
+}
+
+.secao .botao--principal:hover {
   background-color: var(--cor-marca-escura);
 }
 
@@ -403,7 +426,7 @@ a {
 }
 
 .produto-cartao__botao:hover {
-  background-color: var(--cor-marca);
+  background-color: var(--cor-marca-escura);
 }
 
 /* ================= SOBRE ================= */
@@ -499,14 +522,16 @@ a {
 
 .contato__cartao:hover {
   transform: translateY(-4px);
-  border-color: var(--cor-marca);
+  /* cartões ficam sobre a seção escura navy: realce em âmbar */
+  border-color: var(--cor-realce-capa);
 }
 
 .contato__rotulo {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.6px;
-  color: var(--cor-marca);
+  /* rótulo sobre cartão navy: âmbar da capa dele (o navy sumiria) */
+  color: var(--cor-realce-capa);
 }
 
 .contato__valor {
